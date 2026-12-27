@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10070d">
+<title>Для моей шмыгли ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100dvh;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center,
+        #42101f, #190911 55%, #080509);
+    font-family: Georgia, serif;
+    touch-action: manipulation;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: #e51b42;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0;
+    animation: glow 5s ease forwards;
+}
+
+svg {
+    position: relative;
+    width: min(95vw, 430px);
+    height: 440px;
+    overflow: visible;
+    z-index: 1;
+}
+
+.petal {
+    fill: none;
+    stroke: url(#red);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    filter: drop-shadow(0 0 7px #ff174d);
+    animation: bloom 3s ease forwards;
+}
+
+.p1 { animation-delay: .4s; }
+.p2 { animation-delay: .8s; }
+.p3 { animation-delay: 1.2s; }
+.p4 { animation-delay: 1.6s; }
+.p5 { animation-delay: 2s; }
+.p6 { animation-delay: 2.4s; }
+
+.stamen {
+    fill: none;
+    stroke: #ff8296;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-dasharray: 150;
+    stroke-dashoffset: 150;
+    animation: bloom 2s ease forwards 2.5s;
+}
+
+.center {
+    fill: #ffb1a8;
+    opacity: 0;
+    animation: appear 1s ease forwards 4s;
+}
+
+/* НАДПИСЬ */
+.message {
+    position: absolute;
+    z-index: 5;
+    top: 56%;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    width: 90%;
+    text-align: center;
+    font-size: clamp(20px, 5.5vw, 29px);
+    line-height: 1.5;
+    color: #ffe0e5;
+    text-shadow:
+        0 0 8px #ff174d,
+        0 0 20px #ff174d,
+        0 0 35px #ff174d;
+    opacity: 0;
+    animation: message 2s ease forwards 5s;
+}
+
+.heart {
+    display: inline-block;
+    color: #ff4568;
+    font-size: 30px;
+    animation: heartbeat 1.4s infinite;
+}
+
+/* ПАДАЮЩИЕ ЛЕПЕСТКИ */
+.falling-petal {
+    position: absolute;
+    top: -30px;
+    background: linear-gradient(135deg, #ff637d, #a60032);
+    border-radius: 100% 0 100% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* МЕРЦАЮЩИЕ ЧАСТИЦЫ */
+.sparkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffd1d9;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ff6688;
+    animation: twinkle 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* СЕРДЕЧКИ ПРИ КАСАНИИ */
+.love-particle {
+    position: fixed;
+    z-index: 20;
+    pointer-events: none;
+    color: #ff5279;
+    font-size: 24px;
+    text-shadow:
+        0 0 8px #ff174d,
+        0 0 18px #ff174d;
+    animation: fly-heart 1.5s ease-out forwards;
+}
+
+@keyframes bloom {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes appear {
+    to { opacity: 1; }
+}
+
+@keyframes glow {
+    to {
+        opacity: .35;
+        transform: scale(1.3);
+    }
+}
+
+@keyframes message {
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.3); }
+}
+
+@keyframes fall {
+    0% {
+        transform: translate(0, -30px) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: .9; }
+    90% { opacity: .7; }
+    100% {
+        transform: translate(80px, 110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.5);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+@keyframes fly-heart {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.3) rotate(0deg);
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+            )
+            scale(1.5)
+            rotate(var(--r));
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="scene" id="scene">
+
+    <div class="glow"></div>
+
+    <svg viewBox="0 0 400 420">
+        <defs>
+            <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff8296"/>
+                <stop offset="50%" stop-color="#ff174d"/>
+                <stop offset="100%" stop-color="#a50032"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Стебель -->
+        <path d="M200 390 Q190 300 200 210"
+              stroke="#547c45" stroke-width="4" fill="none"/>
+
+        <!-- Лепестки -->
+        <path class="petal p1"
+        d="M200 210 Q160 170 115 115 Q85 70 115 35 Q135 90 155 105 Q180 130 200 210"/>
+
+        <path class="petal p2"
+        d="M200 210 Q180 155 175 90 Q175 35 210 15 Q205 80 220 110 Q230 150 200 210"/>
+
+        <path class="petal p3"
+        d="M200 210 Q210 150 250 95 Q285 55 310 80 Q270 105 265 140 Q240 180 200 210"/>
+
+        <path class="petal p4"
+        d="M200 210 Q250 175 300 165 Q350 155 365 185 Q315 190 290 210 Q245 230 200 210"/>
+
+        <path class="petal p5"
+        d="M200 210 Q165 200 115 205 Q65 210 50 245 Q105 235 140 245 Q180 240 200 210"/>
+
+        <path class="petal p6"
+        d="M200 210 Q175 245 170 285 Q165 330 195 350 Q200 300 215 270 Q220 230 200 210"/>
+
+        <!-- Тычинки -->
+        <path class="stamen" d="M200 210 Q140 145 100 155"/>
+        <path class="stamen" d="M200 210 Q165 125 165 80"/>
+        <path class="stamen" d="M200 210 Q220 125 265 95"/>
+        <path class="stamen" d="M200 210 Q270 180 320 175"/>
+        <path class="stamen" d="M200 210 Q130 230 80 275"/>
+        <path class="stamen" d="M200 210 Q200 280 185 320"/>
+
+        <circle class="center" cx="200" cy="210" r="6"/>
+    </svg>
+
+    <!-- НАДПИСЬ ПОВЕРХ ЦВЕТКА -->
+    <div class="message">
+        люблю тя оч оч сильно, шмыгля
+        <br>
+        <span class="heart">♥</span>
+    </div>
+
+</div>
+
+<script>
+const scene = document.getElementById("scene");
+
+// Падающие лепестки
+for (let i = 0; i < 22; i++) {
+    const petal = document.createElement("div");
+    petal.className = "falling-petal";
+
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.animationDuration = (7 + Math.random() * 9) + "s";
+    petal.style.animationDelay = (-Math.random() * 15) + "s";
+    petal.style.width = (8 + Math.random() * 8) + "px";
+    petal.style.height = (12 + Math.random() * 12) + "px";
+
+    scene.appendChild(petal);
+}
+
+// Мерцающие частицы
+for (let i = 0; i < 35; i++) {
+    const star = document.createElement("div");
+    star.className = "sparkle";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.animationDuration = (1.5 + Math.random() * 2) + "s";
+
+    scene.appendChild(star);
+}
+
+// МАГИЯ ПРИ КАСАНИИ ЭКРАНА
+function makeHearts(x, y) {
+    const symbols = ["♥", "♡", "❤", "💕"];
+
+    for (let i = 0; i < 9; i++) {
+        const heart = document.createElement("div");
+        heart.className = "love-particle";
+
+        heart.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+
+        heart.style.setProperty("--x",
+            (Math.random() * 180 - 90) + "px");
+
+        heart.style.setProperty("--y",
+            (-50 - Math.random() * 130) + "px");
+
+        heart.style.setProperty("--r",
+            (Math.random() * 90 - 45) + "deg");
+
+        heart.style.fontSize = (17 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1600);
+    }
+}
+
+// Работает и на телефоне, и на компьютере
+document.addEventListener("pointerdown", (event) => {
+    makeHearts(event.clientX, event.clientY);
+});
+</script>
+
+</body>
+</html>
